@@ -1,0 +1,13 @@
+#!/usr/bin/env sh
+set -eu
+
+PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+CLI="$PROJECT_DIR/.venv/bin/loy-space"
+
+if [ ! -x "$CLI" ]; then
+    printf '%s\n' "Missing $CLI" >&2
+    printf '%s\n' "Run: python3 -m venv .venv && .venv/bin/python -m pip install -e ." >&2
+    exit 1
+fi
+
+exec "$CLI" "$@"
